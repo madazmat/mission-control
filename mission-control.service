@@ -1,0 +1,19 @@
+[Unit]
+Description=Nexus Mission Control Dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=matt
+WorkingDirectory=/home/matt/.openclaw/workspace/mission-control
+Environment="NODE_ENV=production"
+Environment="PORT=3001"
+Environment="HOSTNAME=0.0.0.0"
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=5
+StandardOutput=append:/tmp/mission-control.log
+StandardError=append:/tmp/mission-control.log
+
+[Install]
+WantedBy=multi-user.target
